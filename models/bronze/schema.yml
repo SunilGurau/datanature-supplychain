@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: bronze_warehouse_master
+    description: "Bronze copy of ERP warehouse master data."
+  - name: bronze_supplier_master
+    description: "Bronze copy of ERP supplier master data."
+  - name: bronze_product_master
+    description: "Bronze copy of ERP product master data."
+  - name: bronze_product_sourcing
+    description: "Bronze copy of ERP product sourcing history."
+  - name: bronze_customer_master
+    description: "Bronze copy of ERP customer master data."
+  - name: bronze_purchase_orders
+    description: "Bronze copy of ERP purchase order headers."
+  - name: bronze_purchase_order_lines
+    description: "Bronze copy of ERP purchase order lines."
+  - name: bronze_sales_orders
+    description: "Bronze copy of OMS sales order headers."
+  - name: bronze_sales_order_lines
+    description: "Bronze copy of OMS sales order lines."
+  - name: bronze_fulfillments
+    description: "Bronze copy of OMS fulfillment headers."
+  - name: bronze_fulfillment_lines
+    description: "Bronze copy of OMS fulfillment lines."
+  - name: bronze_returns
+    description: "Bronze copy of OMS returns."
+  - name: bronze_stock_movements
+    description: "Bronze copy of WMS stock movements."
+  - name: bronze_inventory_snapshot
+    description: "Bronze copy of WMS inventory snapshots."
+  - name: bronze_carrier_master
+    description: "Bronze copy of TMS carrier master data."
+  - name: bronze_shipments
+    description: "Bronze copy of TMS shipments."
+  - name: bronze_shipment_events
+    description: "Bronze copy of TMS shipment events."

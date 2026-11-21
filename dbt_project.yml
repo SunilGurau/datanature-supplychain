@@ -1,0 +1,48 @@
+# dbt project config — medallion layout (bronze / silver / gold)
+#
+# Materializations escalate by layer:
+#   bronze → view on trino, table on spark (see the note under models: below)
+#   silver → table (heavier joins, persist to lakehouse)
+#   gold   → table (final business-ready aggregates)
+
+name: "datanature_supplychain"
+version: "1.0.0"
+config-version: 2
+
+profile: "default"
+
+# These deprecations fire hundreds of times per run from packages we don't
+# control (dbt_expectations' un-nested test arguments) and drown the output
+# that matters. Silenced project-wide; drop when the packages catch up.
+flags:
+  warn_error_options:
+    silence:
+      - MissingArgumentsPropertyInGenericTestDeprecation
+      - DeprecationsSummary
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  datanature_supplychain:
+    bronze:
+      # Spark stores a view with only a `spark` SQL dialect and Trino refuses to
+      # read those (ICEBERG_UNSUPPORTED_VIEW_DIALECT), which would hide bronze
+      # from the query editor and Superset. So on spark bronze is a table — a
+      # snapshot each `dbt run` refreshes; elsewhere it stays a cheap live view.
+      +materialized: table
+      +schema: bronze
+    silver:
+      +materialized: table
+      +schema: silver
+    gold:
+      +materialized: table
+      +schema: gold

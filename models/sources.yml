@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: supplychain
+    description: "Nightly extracts from the Northstar Distribution operational systems."
+    schema: sunil2000_babu
+    tables:
+      - name: warehouse_master
+        description: "ERP distribution-center master data."
+      - name: supplier_master
+        description: "ERP supplier master data."
+      - name: product_master
+        description: "ERP product/SKU master data."
+      - name: product_sourcing
+        description: "ERP SKU-to-supplier validity periods."
+      - name: customer_master
+        description: "ERP customer master data."
+      - name: purchase_orders
+        description: "ERP purchase order headers."
+      - name: purchase_order_lines
+        description: "ERP purchase order lines."
+      - name: sales_orders
+        description: "OMS sales order headers."
+      - name: sales_order_lines
+        description: "OMS sales order lines."
+      - name: fulfillments
+        description: "OMS fulfillment headers."
+      - name: fulfillment_lines
+        description: "OMS fulfillment lines."
+      - name: returns
+        description: "OMS customer returns/RMAs."
+      - name: stock_movements
+        description: "WMS inventory movements."
+      - name: inventory_snapshot
+        description: "WMS weekly and extract-day inventory snapshots."
+      - name: carrier_master
+        description: "TMS carrier master data."
+      - name: shipments
+        description: "TMS outbound, inbound and transfer shipments."
+      - name: shipment_events
+        description: "TMS shipment tracking events."
