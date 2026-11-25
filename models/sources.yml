@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: supplychain
     description: "Nightly extracts from the Northstar Distribution operational systems."
-    schema: sunil2000_babu
+    schema: u_bf36bb90_2310_4cf0_81ea_4f964039a6d3
     tables:
       - name: warehouse_master
         description: "ERP distribution-center master data."

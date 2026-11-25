@@ -46,3 +46,10 @@ models:
     gold:
       +materialized: table
       +schema: gold
+
+
+
+snapshots:
+  datanature_supplychain:
+    +schema: snapshots
+    +file_format: iceberg
