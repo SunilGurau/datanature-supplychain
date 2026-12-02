@@ -10,7 +10,7 @@ SELECT
     TRIM(supplier_id) as supplier_id,
     TRY_CAST(valid_from as DATE) as valid_from,
     TRY_CAST(valid_to as DATE) as valid_to,
-    TRY_CAST(is_current as BOOL) as is_current,
+    TRY_CAST(is_current as BOOLEAN) as is_current_supplier,
     TRY_CAST(supplier_lead_time_days as SMALLINT) as supplier_lead_time_days,
     TRY_CAST(moq_units as SMALLINT) as moq_units,
 
